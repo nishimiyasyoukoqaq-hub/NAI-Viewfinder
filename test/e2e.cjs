@@ -1,0 +1,232 @@
+// End-to-end test. All file writes target _temp and all clipboard calls are mocked.
+const {open,base}=require('./env.cjs');
+const path=require('node:path'),url=require('node:url'),fs=require('node:fs'),assert=require('node:assert/strict');
+const label=process.argv.includes('--cpu')?'cpu':'gpu';
+const shots=path.join(base,'_temp','e2e-'+label+'-');
+const getPath=x=>url.pathToFileURL(path.join(base,x)).href;
+(async()=>{
+ const {createRig}=await import(getPath('src/rig.js'));
+ const {projectInfo,frameRect,aspectOf}=await import(getPath('src/camera.js'));
+ const {cleanScene}=await import(getPath('src/state.js'));
+ const b=await open(label==='gpu'),errors=[],req=[],act=[];
+ const profile=await b.newContext({viewport:{width:1460,height:940},acceptDownloads:true});
+ const p=await profile.newPage();
+ await p.addInitScript(isHost=>{
+  window.__copies=[];
+  const write=async s=>{window.__copies.push(s)};
+  Object.defineProperty(navigator,'clipboard',{value:{writeText:write}});
+  if(isHost)Object.defineProperty(window,'naiHost',{value:{copyText:write}});
+  const exec=document.execCommand.bind(document);
+  document.execCommand=(key,...args)=>{if(/^(copy|cut)$/i.test(key)){document.body.dataset.execFallback='yes';return false}return exec(key,...args)};
+ },label==='gpu');
+ p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});p.on('pageerror',e=>errors.push(e.stack));
+ p.on('request',r=>{if(/^https?:/i.test(r.url()))req.push(r.url())});
+ p.setDefaultTimeout(6100);
+ const settle=async()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+ const log=x=>{act.push(x);console.log('PASS',x)};
+ const click=async s=>{await p.locator(s).first().click();await settle()};
+ const str=s=>p.locator(s).first().innerText();
+ const shot=async name=>p.screenshot({path:shots+name+'.png'});
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('nai.viewfinder.public.scene.v2')));
+ const stats=()=>p.evaluate(()=>window.__NAI_STATUS__);
+ const check=async (s,v)=>{await p.locator(s).fill(String(v));await p.locator(s).press('Enter');await settle()};
+ const pick=async (s,v)=>{await p.locator(s).selectOption(String(v));await p.locator(s).blur();await settle()};
+ const eq=async (a,b)=>assert.equal(await a,b);
+ let clipboardRuns=0;const copy=async sink=>{const n=await p.evaluate(()=>__copies.length);await click(sink);await eq(p.evaluate(()=>__copies.length),n+1);clipboardRuns++;return p.evaluate(()=>__copies.at(-1))};
+ const snapshot=async()=>{
+  const s=await state(),r=await p.locator('#scene').boundingBox();
+  const entries=s.actors.map(a=>{const rig=createRig();rig.update(a);return {actor:a,rig}});
+  const a=projectInfo(s.cam,entries);
+  const f=frameRect(r.width,r.height,aspectOf(s.cam));
+  function pt(id,k){const q=a.actors[id].ndc[k];return [r.x+f.x+q.x*f.w,r.y+f.y+q.y*f.h]}
+  return {s,r,a,f,pt};
+ };
+ const move=async (x,y,dx,dy,button='left',mod=null)=>{
+  if(mod)await p.keyboard.down(mod);
+  await p.mouse.move(x,y);await p.mouse.down({button});await p.mouse.move(x+dx,y+dy,{steps:9});await p.mouse.up({button});
+  if(mod)await p.keyboard.up(mod);
+  await settle();
+ };
+ const drag=async(sel,dx,dy,button='left',mod=null)=>{
+  const r=await p.locator(sel).boundingBox();await move(r.x+r.width*.3,r.y+r.height*.45,dx,dy,button,mod);
+ };
+ const download=async(sel,suffix)=>{
+  const d=await Promise.all([p.waitForEvent('download'),click(sel)]).then(r=>r[0]);
+  const dest=shots+suffix;await d.saveAs(dest);assert.equal(await d.failure(),null);return dest;
+ };
+ try{
+  await p.goto(getPath('dist/NAI取景台.html'));
+  await p.locator('#noticeOK').waitFor();
+  await p.keyboard.press('Escape');await p.locator('#modal').waitFor({state:'hidden'});
+  await p.waitForFunction(()=>window.__NAI_READY__);await settle();
+  await p.waitForFunction(()=>[...document.querySelectorAll('#cards img')].every(i=>i.naturalWidth>0));
+  const initial=await state(),info=await stats();
+  assert.equal(info.actors,1);assert.equal(info.shot,'full');assert.equal(info.renderer,label==='gpu'?'WebGL 2':'Canvas');
+  assert.equal(await copy('#copyCamera'),info.cameraPrompt);assert.equal(await copy('#copyPrompt'),await str('#words'));
+  assert.equal(await p.evaluate(()=>document.body.dataset.execFallback),undefined);
+  assert.equal(await p.locator('#cards .pose').count(),12);
+  log('start, thumbnails, camera copy, visible text copy');
+  await drag('#scene',122,-60);let c=(await state()).cam;
+  assert.ok(c.az>initial.cam.az+40&&c.el>initial.cam.el+20);
+  await click('#undo');assert.deepEqual(await state(),initial);
+  await click('#redo');assert.deepEqual((await state()).cam,c);
+  await drag('#orbit',50,17);const hi=(await state()).cam;assert.ok(hi.az>c.az+30&&hi.el<c.el);
+  await drag('#orbit',-40,0,'right');let cam=(await state()).cam;assert.ok(cam.distance<hi.distance);
+  const box=await p.locator('#scene').boundingBox();
+  await p.mouse.move(box.x+66,box.y+82);
+  await p.mouse.wheel(0,155);await p.waitForTimeout(100);
+  assert.ok((await state()).cam.distance>cam.distance);
+  await p.keyboard.down('Shift');await p.mouse.wheel(0,240);await p.waitForTimeout(100);await p.keyboard.up('Shift');
+  assert.ok((await state()).cam.roll>7);
+  await p.keyboard.down('Alt');await p.mouse.wheel(0,150);await p.waitForTimeout(100);await p.keyboard.up('Alt');
+  assert.ok((await state()).cam.lens<cam.lens);
+  await click('[data-rel="0"]');const before=(await state()).cam;
+  await drag('#orbit',60,-25);assert.notEqual((await state()).cam.az,before.az);
+  await click('[data-rel="1"]');
+  await click('#modes [data-mode=pan]');const old=(await state()).cam;
+  await drag('#scene',35,18);assert.notDeepEqual((await state()).cam.target,old.target);
+  await click('#fit');await click('#reset');
+  log('stage, orbit, right dolly, shift roll, alt focal length, absolute mode, pan, undo/redo');
+  await check('#n-az',-63.32);await check('#n-el',-35.85);await check('#n-lens',35);await check('#n-roll',12);
+  c=(await state()).cam;assert.equal(c.az,-63.32);assert.equal(c.el,-35.85);assert.equal(c.lens,35);assert.equal(c.roll,12);
+  await drag('#r-az',47,0);assert.notEqual((await state()).cam.az,c.az);
+  await click('#undo');assert.deepEqual((await state()).cam,c);
+  await pick('#artShots','bskA');assert.equal((await state()).cam.az,-63.32);assert.equal((await stats()).shot,'wide');
+  await pick('#artShots','bskB');assert.equal((await stats()).shot,'detail');
+  await click('[data-cam=front]');await click('[data-pose=stand]');
+  for(const [k,expected] of Object.entries({detail:'close-up',portrait:'portrait',upper:'upper body',cowboy:'cowboy shot',full:'full body',wide:'wide shot'})){
+   await click('[data-shot='+k+']');const out=await stats();assert.equal(out.shot,k);assert.ok(out.cameraPrompt.includes(expected));
+  }
+  await click('[data-shot=full]');await click('[data-cam=top]');assert.match((await stats()).cameraPrompt,/bird's eye view/);
+  await click('[data-cam=bottom]');assert.match((await stats()).cameraPrompt,/worm's eye view/);
+  await click('[data-cam=front]');await pick('#aspect','16:9');assert.equal((await state()).cam.aspect,'16:9');
+  await click('#thirds');await click('#grid');await shot('wide');
+  await click('#thirds');await click('#grid');await pick('#aspect','3:4');await click('#expand');await settle();assert.ok((await p.locator('#scene').boundingBox()).width>1200);await click('#expand');
+  log('numeric edit, slider drag undo, Anima camera presets, 6 crops, vertical camera, ratio, focus mode');
+  await click('[data-panel=options]');await click('[data-opt=precise]');await check('#n-strength',1.25);
+  await pick('#depth','shallow depth of field');await pick('#composition','rule of thirds');
+  await pick('#style','backlighting');await pick('#motion','motion blur');
+  await p.fill('#custom','lens flare');await p.locator('#custom').blur();await settle();
+  let words=await copy('#copyCamera');
+  assert.match(words,/1\.25::.*::/);assert.match(words,/0 degrees/);assert.match(words,/lens flare/);assert.match(words,/Rule of thirds/);
+  await click('#incLens');words=await copy('#copyCamera');assert.doesNotMatch(words,/mm lens/);
+  await click('[data-opt=tags]');words=await copy('#copyCamera');assert.doesNotMatch(words,/degrees|Camera|subject|\n/);
+  await click('#resetOptions');await click('#reset');assert.equal((await state()).options.strength,1);
+  log('weight notation, extras, switches, precise and tags-only modes');
+  await click('[data-cam=front]');await click('[data-pose=stand]');await click('#modes [data-mode=pose]');
+  const rigStart=await snapshot();const wrist=rigStart.pt(0,'lWrist');
+  await move(...wrist,70,-125);
+  const edited=await state();assert.ok(edited.actors[0].edited.includes('lShoulder'));
+  assert.ok(edited.actors[0].edited.includes('lElbow'));assert.equal(await p.inputValue('#joint'),'lWrist');
+  await click('#undo');assert.deepEqual(await state(),rigStart.s);
+  await click('#redo');assert.deepEqual(await state(),edited);
+  const foot=(await snapshot()).pt(0,'rAnkle');await move(...foot,-48,-66);
+  assert.ok((await state()).actors[0].edited.includes('rHip'));await shot('arm-leg');
+  await pick('#joint','head');await check('#n-j1',62);assert.equal((await state()).actors[0].j.head[1],62);
+  await pick('#joint','lElbow');await check('#n-j0',-83);await click('#jointMirror');
+  assert.equal((await state()).actors[0].j.rElbow[0],-83);
+  await click('#mirror');assert.equal((await state()).actors[0].mirror,true);
+  await click('#restPose');assert.equal((await state()).actors[0].pose,'stand');
+  await click('#modes [data-mode=move]');
+  let root=(await snapshot()).pt(0,'chest');
+  await move(...root,68,0);assert.ok((await state()).actors[0].x>.15);
+  root=(await snapshot()).pt(0,'chest');await move(...root,0,-44,'left','Shift');assert.ok((await state()).actors[0].y>.08);
+  await click('#resetPos');assert.equal((await state()).actors[0].y,0);
+  log('wrist and ankle IK, mirror joint, numeric head angle, movement on X and Y, undo/redo');
+
+  await click('#reset');await click('[data-cam=left]');await click('[data-shot=detail]');await click('#lockCamera');
+  const locked=(await state()).cam;await click('[data-pose=stand]');assert.deepEqual((await state()).cam,locked);
+  await click('#mirror');assert.deepEqual((await state()).cam,locked);
+  await click('#add');assert.deepEqual((await state()).cam,locked);
+  await click('[data-group="双人"]');await click('[data-pose=face]');assert.deepEqual((await state()).cam,locked);
+  await click('#lockCamera');await click('#reset');
+  await pick('#quickMode','precise');assert.match(await copy('#copyCamera'),/26 degrees/);
+  await pick('#quickMode','tags');assert.doesNotMatch(await copy('#copyCamera'),/degrees/);
+  await pick('#quickMode','smart');assert.match(await copy('#copyCamera'),/50mm lens/);
+  await click('[data-group="手势"]');await click('[data-pose=wave]');await click('[data-panel=actor]');
+  await pick('#handR','peace');await click('[data-show=a]');assert.match(await copy('#copyPrompt'),/peace sign/);
+  await pick('#handL','fist');assert.match(await copy('#copyPrompt'),/clenched hand/);
+  await shot('hands');await click('#swapHands');assert.equal((await state()).actors[0].hands.l,'peace');
+  await click('#reset');await click('#add');await click('[data-panel=actor]');
+  for(const key of ['hold','highfive','shoulder']){
+   await click('[data-link='+key+']');assert.equal((await state()).contact.type,key);
+   await click('#modes [data-mode=orbit]');await shot('contact-'+key);
+   await click('[data-panel=actor]');
+  }
+  await click('[data-show=b]');assert.match(await copy('#copyPrompt'),/source#hand on another/);
+  await click('[data-show=a]');assert.match(await copy('#copyPrompt'),/target#hand on another/);
+  await click('#reset');await click('[data-panel=actor]');
+  log('camera lock and quick output formats, independent hand shapes, three in-place arm actions, B as source');
+  await p.fill('#character','Alice');await p.locator('#character').blur();
+  await click('#add');assert.equal((await state()).actors.length,2);assert.equal((await stats()).active,'B');
+  await p.fill('#character','Bob');await p.locator('#character').blur();await pick('#kind','boy');
+  await click('[data-group="双人"]');await click('[data-pose=hold]');
+  await click('[data-show=base]');
+  words=await copy('#copyPrompt');assert.match(words,/holding hands/);assert.match(words,/Alice is on the left/);
+  assert.match(words,/1girl, 1boy/);assert.doesNotMatch(await copy('#copyCamera'),/Alice|Bob|1girl|holding hands/);
+  await click('[data-show=a]');assert.match(await copy('#copyPrompt'),/girl, Alice,.*mutual#holding hands/);
+  await click('[data-show=b]');assert.match(await copy('#copyPrompt'),/boy, Bob,.*mutual#holding hands/);
+  await click('[data-panel=camera]');await click('[data-cam=rear]');await click('[data-show=base]');
+  assert.match(await copy('#copyPrompt'),/Bob is on the left/);assert.equal((await state()).actors[0].tag,'Alice');
+  await click('[data-cam=front]');await click('[data-actor=B]');await click('[data-panel=camera]');await click('#focusTarget');
+  await click('[data-shot=detail]');
+  assert.equal((await stats()).shot,'detail');words=await copy('#copyPrompt');assert.match(words,/1boy, solo/);assert.doesNotMatch(words,/Alice|1girl/);
+  await click('[data-show=a]');assert.equal(await p.isDisabled('#copyPrompt'),true);
+  await click('[data-show=b]');assert.match(await copy('#copyPrompt'),/Bob/);
+  await click('#fit');await click('[data-show=full]');await click('[data-pose=highfive]');
+  await click('[data-actor=B]');await check('#n-x',1.2);await click('[data-show=base]');
+  assert.doesNotMatch(await copy('#copyPrompt'),/high five/);
+  await click('#undo');assert.match(await copy('#copyPrompt'),/high five/);
+  await click('[data-actor=A]');await click('#favorite');await p.fill('#favName','拍掌 · 双人');await click('#confirmFav');
+  await click('#reset');await click('#showFav');await click('#cards .pose');
+  assert.equal((await state()).pair,'highfive');assert.equal((await state()).actors.length,2);
+  await click('#cards .forget');await click('#modal .primary');assert.equal(await p.locator('#cards .pose').count(),0);
+  await click('[data-group="双人"]');await click('[data-pose=hug]');
+  await click('#allPrompts');assert.ok(await p.locator('#modalBody .words').count()===5);await copy('#modalBody button');await click('#close');
+  log('dual character roles, independent copy, rear swaps, single focus, interaction separation, favourites');
+  const file=await download('#save','sample.json'),saved=JSON.parse(fs.readFileSync(file,'utf8'));
+  assert.deepEqual(cleanScene(saved),saved);
+  await click('#remove');assert.equal((await state()).actors.length,1);
+  await p.setInputFiles('#openFile',file);await p.waitForFunction(()=>__NAI_STATUS__.actors===2);await settle();
+  assert.deepEqual(await state(),saved);
+  await p.setInputFiles('#openFile',{name:'wrong.json',mimeType:'application/json',buffer:Buffer.from('{"name":"?⚠"}')});await settle();
+  assert.deepEqual(await state(),saved);
+  await p.reload();await p.waitForFunction(()=>window.__NAI_READY__);await settle();
+  assert.deepEqual(await state(),saved);
+  await click('#export');await pick('#imageBg','alpha');
+  const png=await download('#downloadImage','export.png');const bytes=fs.readFileSync(png);
+  assert.equal(bytes.readUInt32BE(16),960);assert.equal(bytes.readUInt32BE(20),1280);
+  const measure=await p.evaluate(async str=>{
+   const im=new Image();im.src='data:image/png;base64,'+str;await im.decode();
+   const c=document.createElement('canvas');c.width=120;c.height=160;const ctx=c.getContext('2d');ctx.drawImage(im,0,0,c.width,c.height);
+   const v=ctx.getImageData(0,0,c.width,c.height).data;let a=0,b=0;
+   for(let i=3;i<v.length;i+=4){if(v[i]>200)a++;if(v[i]===0)b++}
+   return [a,b];
+  },bytes.toString('base64'));assert.ok(measure[0]>600&&measure[1]>3500);
+  await click('#export');await pick('#imageBg','grid');await pick('#imageSize','2');
+  const opaque=fs.readFileSync(await download('#downloadImage','full.png'));
+  assert.equal(opaque.readUInt32BE(16),1920);assert.equal(opaque.readUInt32BE(20),2560);
+  await click('#help');assert.match(await str('#modalBody'),/Alt/);await p.keyboard.press('Escape');await settle();
+  log('scene export, valid and invalid open, restore, PNG alpha, 2x PNG, help');
+  await click('#reset');
+  for(const group of ['站姿','坐卧','动态','手势','双人']){
+   await click('[data-group="'+group+'"]');
+   await p.waitForFunction(()=>[...document.querySelectorAll('#cards img')].every(i=>i.naturalWidth>0));
+   const keys=await p.locator('#cards .pose').evaluateAll(nodes=>nodes.map(b=>b.dataset.pose));
+   assert.equal(keys.length,12);
+   for(const k of keys){
+    await click('#cards [data-pose='+k+']');const s=await state(),status=await stats();
+    assert.equal(group==='双人'?s.pair:s.actors[0].pose,k);
+    assert.equal(status.shot,'full');assert.ok(!/NaN|undefined|Infinity/.test(status.cameraPrompt));
+    if(['highfive','hug','talk','sit','squat','prone','run','leap'].includes(k))await shot('preset-'+group+'-'+k);
+   }
+  }
+  const checks=await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.clientWidth>5&&b.scrollWidth>b.clientWidth+2).map(b=>[b.id,b.title,b.scrollWidth,b.clientWidth]));
+  assert.deepEqual(checks,[]);assert.deepEqual(errors,[]);assert.deepEqual(req,[]);
+  log('all 48 single and 12 duo presets, no external requests, no JS errors or clipped buttons');
+  console.log('DONE',label,act.length,'groups',clipboardRuns,'clipboard checks');
+ }catch(e){
+  console.error('FAILED',e,errors);console.log(await state(),await stats());
+  await shot('failure');throw e;
+ }finally{await b.close()}
+})().catch(()=>process.exitCode=1);

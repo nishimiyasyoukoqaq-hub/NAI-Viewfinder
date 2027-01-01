@@ -1,0 +1,18 @@
+NAI 取景台 / NAI Viewfinder 2.1.0
+
+主体 Skill 来源于 B 站 UP 主陆玹玙（Luxvanyu）的 prompt-craft v11.0 public-lite。
+感谢 B 站 UP 主陆玹玙给予本项目发布许可。
+部分提示词手法来源于 LzzyHale 的公开数据，感谢老师的分享与启发。
+
+陆玹玙的 B 站主页  https://space.bilibili.com/227002703
+主体 Skill 仓库   https://github.com/Luxvanyu/prompt-craft
+参考版本    https://github.com/Luxvanyu/prompt-craft/releases/tag/v11.0
+
+空间台、投影、部分姿势和构图预设改编自上游 Frustum 3D / MOSS 与公开资料。
+上游版权为 Copyright (c) 2026 Luxvanyu，适用 MIT License。原许可全文随包保留。
+相机交互设计参考灰暗x 的 ComfyUI-bsk_UI。三维预览使用 Three.js，图标使用 Lucide。
+本工具是面向 NovelAI 的独立社区适配版。商标及名称归各自权利人所有。
+
+新增代码采用 MIT + No Claude 1.0（MITNC-1.0）源码可见许可。上游改编与第三方组件保留各自许可。
+Copyright (c) 2027 NAI Viewfinder contributors
+SPDX-License-Identifier: LicenseRef-MITNC-1.0

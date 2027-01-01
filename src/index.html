@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src blob: data:; worker-src blob:; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>NAI 取景台 2.1</title>
+<link rel="icon" href="data:image/svg+xml;base64,<!--ICON-->">
+<style><!--STYLE--></style>
+</head>
+<body>
+<header>
+  <button class="brand" id="credits" title="主体 Skill 来源于陆玹玙（Luxvanyu） · 查看致谢与许可" aria-label="关于 NAI 取景台和发布许可"><!--MARK--><span>NAI 取景台<small>Skill · 陆玹玙</small></span></button>
+  <div class="cluster history">
+    <button id="undo" title="撤销  Ctrl + Z" aria-label="撤销" disabled><i data-i="Undo2"></i></button>
+    <button id="redo" title="重做  Ctrl + Y" aria-label="重做" disabled><i data-i="Redo2"></i></button>
+    <span class="divide"></span>
+    <button id="reset" title="恢复初始场景，可撤销"><i data-i="RotateCcw"></i><span>重置</span></button>
+  </div>
+  <div class="divide subSep"></div>
+  <div class="cluster newTools">
+   <button id="bookButton" title="创作词库  T"><i data-i="Bookmark"></i><span>创作词库</span><em id="deckCounter" hidden>0</em></button>
+   <button id="spaceButton" title="陆玹玙 · Frustum 空间台"><i data-i="Box"></i><span>空间台</span></button>
+  </div>
+  <div class="space"></div>
+  <div class="cluster files">
+    <span id="saved" class="saved"><i data-i="Check"></i><span>本地已保存</span></span>
+    <button id="help" title="使用说明与快捷键  ?" aria-label="使用说明"><i data-i="CircleHelp"></i></button>
+    <span class="divide"></span>
+    <button id="open" title="打开场景 JSON  Ctrl + O"><i data-i="FolderOpen"></i><span>打开</span></button>
+    <button id="save" title="另存为场景 JSON  Ctrl + S"><i data-i="Save"></i><span>保存场景</span></button>
+    <button id="export" title="导出取景框内的 PNG 参考图"><i data-i="ImageDown"></i><span>导出图像</span></button>
+    <select id="quickMode" aria-label="快速切换提示词格式" title="切换全部提示词的格式"><option value="smart">智能混合</option><option value="tags">纯标签</option><option value="precise">含参数</option></select>
+    <button id="copyCamera" class="primary" title="只复制镜头提示词，不含人物  Ctrl + Shift + C"><i data-i="Copy"></i>复制视角</button>
+  </div>
+  <input id="openFile" type="file" accept=".json,application/json" hidden>
+</header>
+<main>
+ <aside class="library">
+  <section class="scene">
+   <div class="sectitle"><h2>场景人物 <small id="castCount"></small></h2>
+   <button id="add" class="link" title="保留人物 A，再添加人物 B"><i data-i="Plus"></i>添加人物</button>
+   <button id="remove" title="移除选中人物，保留另一个" hidden><i data-i="Trash2"></i>移除选中</button></div>
+   <div id="cast"></div>
+  </section>
+  <section class="catalog">
+   <div class="sectitle"><h2>姿势库</h2><div class="cluster">
+    <button id="lockCamera" title="换姿势时保留机位和取景范围" aria-label="换姿势时锁定机位"><i data-i="LockOpen"></i></button>
+    <button id="favorite" title="收藏当前场景的姿势组合" aria-label="收藏当前姿势"><i data-i="BookmarkPlus"></i></button>
+    <button id="showFav" title="查看自定义收藏" aria-label="查看收藏"><i data-i="Star"></i></button>
+   </div></div>
+   <nav id="categories" class="under" aria-label="姿势分类"></nav>
+   <select id="mossPoseFilter" aria-label="陆玹玙姿势类别" hidden></select>
+   <div id="cards" class="scroll"></div>
+   <div class="libraryFoot">
+    <button id="mirror"><i data-i="FlipHorizontal2"></i>镜像姿势</button>
+    <button id="restPose" title="只重置当前人物的姿势"><i data-i="PersonStanding"></i>自然站立</button>
+   </div>
+  </section>
+ </aside>
+ <div class="center">
+  <nav class="tools" aria-label="预览工具">
+   <div class="cluster" id="modes">
+    <button data-mode="orbit" title="环绕镜头  R"><i data-i="Orbit"></i><span>环绕</span></button>
+    <button data-mode="pose" title="拖动关节摆姿  P"><i data-i="PersonStanding"></i><span>摆姿</span></button>
+    <button data-mode="move" title="移动整个人物  V"><i data-i="Move3d"></i><span>移动</span></button>
+    <button data-mode="pan" title="平移画面  H 或按住空格拖动"><i data-i="Hand"></i><span>平移</span></button>
+   </div>
+   <span class="divide"></span>
+   <button id="fit" title="适配所有人物  F"><i data-i="Scan"></i><span>适配</span></button>
+   <div class="space"></div>
+   <div class="cluster">
+    <label id="aspectControl" title="取景画幅"><i data-i="Ratio"></i><select aria-label="取景画幅" id="aspect"></select><i data-i="ChevronDown"></i></label>
+    <button id="thirds" title="三分构图线  G" aria-label="三分构图线"><i data-i="Grid3x3"></i></button>
+    <button id="grid" title="地面网格" aria-label="地面网格"><i data-i="Box"></i></button>
+    <button id="expand" title="专注取景  Tab" aria-label="专注取景"><i data-i="Maximize"></i></button>
+   </div>
+  </nav>
+  <div id="stage" data-mode="orbit">
+   <canvas id="scene" aria-label="三维取景，左拖旋转，右拖推拉，滚轮变焦"></canvas>
+   <canvas id="effects" hidden></canvas>
+   <canvas id="overlay"></canvas>
+   <div class="viewCorner" id="stageLabel"></div>
+   <div class="viewCorner" id="stageSize"></div>
+   <button id="reframe" hidden><i data-i="Scan"></i><span>人物在画外，点此适配</span></button>
+   <div id="stageHint"></div><div id="stageMetrics"></div>
+   <div id="jointTip" hidden></div>
+   <button id="fxButton" title="当前选词的效果模拟开关，强度在创作词库里调整" hidden><i data-i="Eye"></i><span></span></button>
+  </div>
+  <section class="output">
+   <div class="rackbar"><nav id="shortcuts" aria-label="提示词快捷分类"></nav><div class="space"></div>
+    <button id="selectedButton" title="查看已选词或编辑词条"><i data-i="Bookmark"></i><span>已选 0</span></button>
+    <button id="clearDeck" title="清空词库已选，不改变姿势和机位" aria-label="清空全部选词"><i data-i="Trash2"></i></button>
+   </div>
+   <div class="promptbar">
+    <div class="outputname"><b>NAI</b><span>提示词</span></div>
+    <nav id="outModes" class="segments">
+      <button data-show="camera" title="只含视角与镜头附加词">视角</button>
+      <button data-show="full" title="同一文本框使用的视角和姿势">整图</button>
+      <button data-show="base" title="NAI 的 Base Prompt">通用</button>
+      <button data-show="a" title="NAI 的 Character Prompt A">人物 A</button>
+      <button data-show="b" title="NAI 的 Character Prompt B">人物 B</button>
+      <button data-show="picks" title="仅所选的正向词与角色词" hidden>选词</button>
+      <button data-show="uc" title="单独复制到 Undesired Content" hidden>反向</button>
+    </nav>
+    <div class="space"></div>
+    <button id="allPrompts" title="展开所有提示词" aria-label="展开全部"><i data-i="Expand"></i></button>
+    <button class="mutedBtn" id="copyPrompt" title="复制当前栏  Ctrl + Enter"><i data-i="Copy"></i><span>复制本栏</span></button>
+   </div>
+   <div id="wordsWrap"><pre id="words" class="scroll" tabindex="0"></pre></div>
+   <div class="status"><button id="outSettings" title="设置出词方式"><i data-i="SlidersHorizontal"></i><span></span></button><span class="divide"></span><span id="outHint"></span><div class="space"></div><span id="letters"></span></div>
+  </section>
+ </div>
+ <aside class="inspector">
+  <nav id="panels" class="under">
+    <button data-panel="camera"><i data-i="Camera"></i>镜头</button>
+    <button data-panel="actor"><i data-i="PersonStanding"></i>人物</button>
+    <button data-panel="options"><i data-i="SlidersHorizontal"></i>出词</button>
+  </nav>
+  <div id="camPane" class="scroll pane">
+   <section class="globe">
+    <div class="sectitle"><h2>环绕机位</h2>
+     <div class="segments" id="orbitType">
+      <button data-rel="1" title="按鼠标位移旋转">相对</button>
+      <button data-rel="0" title="点击球面直接定位">绝对</button>
+     </div>
+    </div>
+    <canvas id="orbit" aria-label="环绕机位控制球" title="左键拖动旋转，点方位字切换，右键横拖推拉，Shift 加滚轮翻滚"></canvas>
+    <div id="orbitLegend"><span><b></b>相机</span><span><b></b>人物 <em id="orbitActor">A</em></span><div class="space"></div>点方位字切换机位</div>
+   </section>
+   <section class="sheet">
+    <div class="sectitle"><h2>镜头参数</h2><button id="resetCam" class="small" title="恢复正面平视与 50 mm，保留画幅"><i data-i="RotateCcw"></i>复位</button></div>
+    <div id="camAxes"></div>
+    <div class="lensMarks" id="focusMarks"></div>
+   </section>
+   <section class="sheet shoot">
+    <div class="sectitle"><h2>景别</h2><button id="focusTarget" class="small" hidden></button></div>
+    <div id="shotBtns" class="tilegrid"></div>
+    <div class="sectitle"><h2>快捷视角</h2></div>
+    <div id="camPresets" class="tilegrid"></div>
+    <select id="artShots" aria-label="套用组合机位"></select>
+   </section>
+  </div>
+  <div id="actorPane" class="scroll pane" hidden>
+    <section class="sheet">
+     <div class="sectitle"><h2>当前人物</h2><div id="pickPerson" class="segments"></div></div>
+     <div class="identity">
+      <select id="kind" aria-label="人物类型"><option value="girl">女性 · girl</option><option value="boy">男性 · boy</option><option value="person">不限 · person</option></select>
+      <input type="text" id="character" maxlength="180" placeholder="角色名或特征标签" aria-label="角色名或特征标签" spellcheck="false">
+     </div>
+    </section>
+    <section class="sheet handSelectors">
+     <div class="sectitle"><h2>手型</h2><button id="swapHands" title="只交换左右手型" class="small"><i data-i="ArrowLeftRight"></i>左右互换</button></div>
+     <div id="handSelectors"><label>左手<select id="handL" aria-label="左手手型"></select></label><label>右手<select id="handR" aria-label="右手手型"></select></label></div>
+    </section>
+    <section class="sheet" id="pairActions" hidden>
+     <div class="sectitle"><h2>双人互动</h2><span class="quiet">只调整手臂</span></div>
+     <div class="tilegrid" id="links"><button data-link="hold" title="让两人牵手">牵手</button><button data-link="highfive" title="让两人击掌">击掌</button><button data-link="shoulder" title="当前人物把手放在对方肩膀上">搭肩</button></div>
+    </section>
+    <section class="sheet joints">
+     <div class="sectitle"><h2>关节微调</h2><button id="resetJoint" class="small" title="当前关节回到预设角度"><i data-i="RotateCcw"></i>恢复关节</button></div>
+     <div class="jointbox"><select id="joint" aria-label="当前关节"></select><button class="mutedBtn" id="jointMirror" title="把当前关节的角度镜像到对侧"><i data-i="ArrowLeftRight"></i>传到对侧</button></div>
+     <div id="jointAxes"></div>
+     <div class="footnote" id="jointHint"></div>
+    </section>
+    <section class="sheet">
+     <div class="sectitle"><h2>整体变换</h2><button id="resetPos" class="small" title="复位转向、高度与比例，并重新分开人物"><i data-i="RotateCcw"></i>复位</button></div>
+     <div id="personAxes"></div>
+     <div class="footnote">X 向场景右侧，Y 向上，Z 朝初始镜头。左右关节按人物自身方向标记。</div>
+    </section>
+    <section class="sheet"><button id="restorePose" class="wide"><i data-i="RefreshCcw"></i>恢复整套预设姿势</button></section>
+  </div>
+  <div id="optionsPane" class="scroll pane" hidden>
+   <section class="sheet">
+    <div class="sectitle"><h2>NAI 提示词</h2><button id="resetOptions" class="small"><i data-i="RotateCcw"></i>复位</button></div>
+    <nav id="languages" class="segments"><button data-opt="smart">智能混合</button><button data-opt="tags">纯标签</button><button data-opt="precise">含参数</button></nav>
+    <div class="footnote" id="modeDesc"></div>
+    <div id="weightAxis"></div>
+    <div class="footnote">权重作用于基础视角标签。1 为原权重，调高后用 NAI 的 <code>1.2::标签::</code> 格式。</div>
+   </section>
+   <section class="sheet">
+    <div class="sectitle"><h2>包含内容</h2></div>
+    <div id="switches"></div>
+   </section>
+   <section class="sheet">
+    <div class="sectitle"><h2>附加提示词</h2><span class="quiet">只影响出词</span></div>
+    <div id="extras"></div>
+    <div id="extraNote" class="footnote"></div>
+    <textarea id="custom" maxlength="500" spellcheck="false" placeholder="自定义镜头词，例如 lens flare" aria-label="自定义镜头词"></textarea>
+   </section>
+  </div>
+ </aside>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="drop" hidden><i data-i="FileJson"></i>松开以载入取景台场景</div>
+<dialog id="modal" aria-labelledby="modalTitle">
+ <div class="sectitle"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><i data-i="X"></i></button></div>
+ <div id="modalBody" class="scroll"></div>
+</dialog>
+<template id="firstUse">
+ <div class="firstUse">
+  <p id="noticeText">取景台会把姿势和机位转成提示词，供 NovelAI 参考。受模型能力限制，生成画面中的肢体位置、双人互动和镜头角度可能与预览有所不同。</p>
+  <div class="noticeActions"><button class="primary" id="noticeOK" autofocus>我知道了</button></div>
+ </div>
+</template>
+<template id="creditPage">
+ <div class="explain sourceCredit">
+  <div class="creditKicker">NAI VIEWFINDER　/　2.1.0</div>
+  <h3>感谢 B 站 UP 主陆玹玙给予本项目发布许可。</h3>
+  <p>主体 Skill 来自陆玹玙老师（Luxvanyu）发布的 <b>prompt-craft v11.0 public-lite</b>。空间台、投影和部分姿势改编自老师的 Frustum 3D / MOSS，保留原作者署名与 MIT 许可。</p>
+  <p>部分提示词手法来源于 LzzyHale 的公开数据，感谢老师的分享与启发。</p>
+  <div class="creditInfo"><b>主体 Skill 仓库</b><code>https://github.com/Luxvanyu/prompt-craft</code><button class="mutedBtn">复制链接</button></div>
+  <div class="creditInfo"><b>陆玹玙的 B 站主页</b><code>https://space.bilibili.com/227002703</code><button class="mutedBtn">复制链接</button></div>
+  <p>相机操作参考灰暗x 的 ComfyUI-bsk_UI。主舞台使用 Three.js，图标使用 Lucide，空间台采用 Tailwind CSS 静态样式。Windows 窗口通过 WebView2 加载离线页面。</p>
+  <p>本项目新增代码采用 <b>MIT + No Claude 1.0</b> 源码可见许可。原有上游代码与第三方组件保留各自许可。</p>
+  <details><summary>新增代码许可 · MITNC-1.0</summary><pre class="projectLicense"></pre></details>
+  <details><summary>上游改编、致谢与通用组件许可</summary><pre class="licenseText"></pre></details>
+ </div>
+</template>
+<template id="guide">
+ <div class="explain">
+  <h3>从调整机位到粘贴提示词</h3>
+  <p>在预览或机位球上左拖环绕，向上拖是俯拍。滚轮或右键横拖控制距离，向左拖拉近。按住 Shift 滚动改变翻滚，按住 Alt 滚动改变焦距。点机位球的方位字可直接转到对应方向。</p>
+  <p>在左边挑姿势。打开姿势库旁的小锁，换姿势时就会保留现有机位与焦距范围。点「添加人物」会保留 A 的动作，点「双人」预设则会重新安排两人。按 P 或点「摆姿」，拖手腕或脚踝让整条手臂或腿跟着走。拖头、肩、髋可以转动，按住 Alt 拖动调整深度或侧倾。右边可单独选择左右手型，还可以用关节面板细调角度。</p>
+  <p>在「移动」里拖动人物来改变站位。按住 Shift 调高度，按住 Alt 调前后。摆姿或移动时，左拖背景仍能环绕镜头。点人物卡切换 A、B，色带和字母对应同一人。在右边「双人互动」里点牵手、击掌或搭肩，只调整相关手臂。要让 B 搭住 A 的肩膀，先选 B。距离过远时，先把两人移近。</p>
+  <p>点右上「复制视角」只取英文镜头词。旁边的菜单可选「智能混合」「纯标签」「含参数」，最后一种会补上镜头数值。需要动作时选「整图」再复制本栏。用 NovelAI 的分角色模式时，把「通用」贴入 Base Prompt，再把 A、B 各自贴入 Character Prompt。人物栏里可写角色名或外观标签。</p>
+  <h3>创作词库与空间台</h3>
+  <p>点下方快捷分类或按 T 打开词库。选择「小类」「手法」或「写法排行」，查看用法与汇总频次。点卡片加入，点星标左侧的复制按钮取完整英文，点详情查看来源和权重。支持中文、英文、词条编号，以及「配方01」「MOSS 鱼眼」等组合检索。</p>
+  <p>默认优先使用已核对的标签，其他写法标注为上游原文、常用短语或补写。「纯标签」会略过非标签项。数值与动作解释由取景台补写。自填文字原样输出。反向单独复制，正向里的负权重仍留在正向。</p>
+  <p>「全部添加」作用于当前结果的所有分页，不会执行空间台动作。先选小类或搜关键词可缩小范围。已选可撤销、分栏、单独调权及存成组合。底部「选词」只显示词库所选正向内容，整图栏还会加入自动生成的镜头与人物词。</p>
+  <p>空间台内可操作陆玹玙的原版投影和场景。打开「预设库」选带立方体的卡片，点击「空间台预览」即可套用。下方显示由当前状态整理的 NAI 词。点「用词来源」查看每项依据。特殊曲面透视以原空间台显示为准。带回主舞台时以普通透视近似，人物最多两位。</p>
+  <h3>取景和出词</h3>
+  <p>白框内是输出范围。选景别会调整距离与中心，最终显示按实际入框部位估算。双人靠得太近时，先选中想拍的人，再将景别旁的取景范围切换成单人。F 可找回所有人物。</p>
+  <p>球面方位以场景初始人偶为参照。提示词根据当前身体或头部朝向推算，左右站位根据画框判断。机位数字、关节方向和位置只供构图参考，NAI 可能不会严格复现。部分特效与调色可以预览，显示为本地模拟。其余技法只写入提示词。</p>
+  <h3>快捷键</h3>
+  <div class="shortcuts">
+   <div><kbd>R</kbd> 环绕</div><div><kbd>P</kbd> 摆姿</div>
+   <div><kbd>V</kbd> 移动</div><div><kbd>H</kbd> 平移</div>
+   <div><kbd>空格 + 拖动</kbd> 临时平移</div><div><kbd>F</kbd> 全员入框</div>
+   <div><kbd>G</kbd> 三分线</div><div><kbd>Tab</kbd> 专注取景</div>
+   <div><kbd>Ctrl + Z / Y</kbd> 撤销 / 重做</div><div><kbd>Ctrl + S / O</kbd> 保存 / 打开</div>
+   <div><kbd>Ctrl + Shift + C</kbd> 复制视角</div><div><kbd>Ctrl + Enter</kbd> 复制本栏</div>
+  </div>
+  <h3>本地数据与来源</h3>
+  <p>Windows 版重复启动会回到已有窗口。点击窗口右上角的关闭按钮、按 Alt + F4 或 Ctrl + W 均可完全退出。关闭词库、空间台或帮助只会返回主舞台。单文件网页版直接关闭所在标签页。</p>
+  <p>场景和收藏自动留在当前应用的本地存储中。需要换电脑或换到浏览器时，用「保存场景」导出 JSON。也可直接把文件拖入预览。导出的 PNG 只含取景框内的参考图。</p>
+  <p>NAI 取景台 2.1 · 离线运行。主体 Skill 来源于陆玹玙（Luxvanyu）的 prompt-craft v11.0。感谢 B 站 UP 主陆玹玙给予本项目发布许可。</p>
+  <p>空间台改编自上游 Frustum 3D / MOSS。相机交互参考灰暗x 的 ComfyUI-bsk_UI 节点。Anima A-01 和 B-01 机位使用预设的角度和景别，焦距可自行调整。点击左上角标志查看致谢与来源。</p>
+  <p>部分提示词手法来源于 LzzyHale 的公开数据，感谢老师的分享与启发。</p>
+  <details><summary>新增代码许可 · MITNC-1.0</summary><pre class="projectLicense"><!--PROJECTLICENSE--></pre></details>
+  <details><summary>上游改编与通用组件许可</summary><pre class="licenseText"><!--NOTICES--></pre></details>
+ </div>
+</template>
+<!--WORKBENCH-->
+<script type="application/json" id="wordData"><!--LIB--></script>
+<script type="application/json" id="spaceData"><!--FRUSTUM--></script>
+<script><!--SCRIPT--></script>
+</body>
+</html>

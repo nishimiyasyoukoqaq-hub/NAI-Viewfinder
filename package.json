@@ -1,0 +1,24 @@
+{
+  "name": "nai-viewfinder",
+  "version": "2.1.0",
+  "description": "NAI Viewfinder • Offline camera and pose studio with an integrated Frustum workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build/bundle.mjs",
+    "test": "node --test test/camera.mjs test/interaction.mjs test/prompt.mjs test/deck.mjs",
+    "test:ui": "node test/public.cjs && node test/e2e.cjs && node test/word-layout.cjs && node test/layout.cjs",
+    "test:studio": "node test/frustum.cjs && node test/fx-preview.cjs && node test/public.cjs --cpu && node test/e2e.cjs --cpu"
+  },
+  "dependencies": {
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.62.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

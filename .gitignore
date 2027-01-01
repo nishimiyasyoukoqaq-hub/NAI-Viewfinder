@@ -1,0 +1,37 @@
+# Build products / system files
+node_modules/
+dist/
+artifacts/
+_temp/
+coverage/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.zip
+*.nupkg
+*.dll
+*.exe
+*.pdb
+
+# Local settings, session exports, and personal content
+.env
+.env.*
+*.local
+*.pem
+*.pfx
+*.key
+*.bak
+/NAI参考_*.png
+/NAI取景台_*.json
+/session/
+/exports/
+/profiles/
+/userdata/
+/screenshots/
+/local/

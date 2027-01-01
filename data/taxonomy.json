@@ -1,0 +1,2535 @@
+{
+  "groups": [
+    {
+      "id": "B",
+      "name": "镜头与取景",
+      "guide": "景别 → 正侧背 → 俯仰和倾斜 → 透视参照 → 哪一层清楚",
+      "intro": "先约束截取范围，再把观察者放到一个能看见这些内容的位置。",
+      "score": 697,
+      "images": 200,
+      "methodCount": 38
+    },
+    {
+      "id": "C",
+      "name": "构图与空间",
+      "guide": "画幅和占比 → 位置 → 前后层 → 框边与遮挡 → 视线落点",
+      "intro": "先给主体和空白各分一块，再用边界物把两块连起来。",
+      "score": 474,
+      "images": 156,
+      "methodCount": 42
+    },
+    {
+      "id": "D",
+      "name": "姿势与肢体",
+      "guide": "站坐卧或移动 → 重心 → 头肩躯干 → 手臂各自的任务 → 膝足与支撑面",
+      "intro": "把姿态拆成身体支点、方向和动作终点。",
+      "score": 945,
+      "images": 204,
+      "methodCount": 121
+    },
+    {
+      "id": "K",
+      "name": "光影",
+      "guide": "光源 → 方向 → 边缘或受光面 → 影子 → 反光与气氛",
+      "intro": "先选要亮的位置，再组织光源、传播和暗部。",
+      "score": 889,
+      "images": 195,
+      "methodCount": 84
+    },
+    {
+      "id": "L",
+      "name": "色彩与气氛",
+      "guide": "整体色域 → 主色与辅助色 → 材料或区域归属 → 高饱和例外 → 气氛",
+      "intro": "把色相、饱和度、明暗三件事分开，最后才给情绪定性。",
+      "score": 269,
+      "images": 131,
+      "methodCount": 32
+    },
+    {
+      "id": "A",
+      "name": "人物与身份",
+      "guide": "总人数 → 单人或多人 → 人名、作品及版本 → 角色指代 → 特定身份",
+      "intro": "先数人，再把人名和角色归到对应位置。",
+      "score": 829,
+      "images": 209,
+      "methodCount": 12
+    },
+    {
+      "id": "E",
+      "name": "神态、视线与五官",
+      "guide": "视线方向或对象 → 睁闭和眉部 → 嘴型 → 情绪强度 → 泪、汗或红晕",
+      "intro": "把眼睛看什么、眼皮怎么动、嘴唇开多大分开。",
+      "score": 627,
+      "images": 183,
+      "methodCount": 38
+    },
+    {
+      "id": "F",
+      "name": "动作与互动",
+      "guide": "谁在动 → 动作对象 → 对方响应 → 可见结果",
+      "intro": "把动词给到具体人物，再指定对象、另一人的反应或物件的后续状态。",
+      "score": 102,
+      "images": 59,
+      "methodCount": 16
+    },
+    {
+      "id": "G",
+      "name": "人物外观与服饰",
+      "guide": "标志性外形 → 主衣装 → 内外层关系 → 袖领和下摆 → 配饰与鞋袜",
+      "intro": "先留辨认角色所需的特征，再做外轮廓、遮挡和材料。",
+      "score": 694,
+      "images": 168,
+      "methodCount": 45
+    },
+    {
+      "id": "H",
+      "name": "场景与自然",
+      "guide": "活动地点 → 脚下地面 → 中景参照 → 远处轮廓 → 风雨、粒子或生物",
+      "intro": "确定地点后，选能说明近远、时节或人物尺度的景物。",
+      "score": 951,
+      "images": 172,
+      "methodCount": 83
+    },
+    {
+      "id": "J",
+      "name": "物件与陈设",
+      "guide": "物件身份 → 尺寸材质 → 相对于人的位置 → 接触点或边界 → 是否需要陪衬物",
+      "intro": "先确定道具和人的接触关系，再决定它要不要兼做构图。",
+      "score": 397,
+      "images": 113,
+      "methodCount": 51
+    },
+    {
+      "id": "M",
+      "name": "画风、媒介与材质",
+      "guide": "画面类型 → 媒介 → 线条和阴影 → 材质 → 全图质感",
+      "intro": "把作品类型、成像手感、表面材料分开处理。",
+      "score": 279,
+      "images": 112,
+      "methodCount": 31
+    },
+    {
+      "id": "N",
+      "name": "画内文字与设计",
+      "guide": "标题或物件 → 原字 → 位置和大小 → 字体字色 → 与人物道具的距离",
+      "intro": "给文字留载体，再写准确字面、层级与避让范围。",
+      "score": 53,
+      "images": 14,
+      "methodCount": 10
+    },
+    {
+      "id": "Q",
+      "name": "质量与控制",
+      "guide": "质量评价 → 细节或复杂度 → 文字与评级 → 局部负权重核对",
+      "intro": "先识别固定尾段，再检查本图单独增加或减弱的内容。",
+      "score": 1659,
+      "images": 209,
+      "methodCount": 17
+    },
+    {
+      "id": "R",
+      "name": "反向提示词",
+      "guide": "画质与瑕疵 → 构图限制 → 文字和标志 → 个别内容标记",
+      "intro": "整套看反向，再核对它和正向目标是否有冲突。",
+      "score": 3299,
+      "images": 207,
+      "methodCount": 8
+    },
+    {
+      "id": "X",
+      "name": "镜头特效与粒子",
+      "guide": "成像效果 → 传播介质 → 粒子种类 → 形状与运动 → 落点",
+      "intro": "点选光晕、眩光、粒子和成像效果。"
+    },
+    {
+      "id": "S",
+      "name": "Frustum · MOSS",
+      "guide": "选投影与视野 → 设空间和机位 → 设光线与构图 → 带回取景台",
+      "intro": "带立方体的预设可以在 Frustum 空间台实操。文字卡只参与出词。"
+    }
+  ],
+  "subs": [
+    {
+      "id": "D01",
+      "name": "整体姿势、人物朝向、平衡与重心",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D02",
+      "name": "站姿、站位与倚立",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D03",
+      "name": "坐姿与坐面",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D04",
+      "name": "跪、蹲与屈身",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D05",
+      "name": "卧姿、躺靠与趴伏",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D06",
+      "name": "行走、跑跳、悬浮与旋转",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D07",
+      "name": "头部转向、俯仰与承托",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D08",
+      "name": "耳部朝向与倾听",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D09",
+      "name": "额头、太阳穴与额前触点",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D10",
+      "name": "脸部朝向、贴靠与遮挡",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D11",
+      "name": "脸颊与侧脸支点",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D12",
+      "name": "下巴、下颌与颏部",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D13",
+      "name": "颈部与后颈",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D14",
+      "name": "锁骨与颈根",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D15",
+      "name": "双肩、单肩与耸肩",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D16",
+      "name": "躯干、上身、前倾与扭转",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D17",
+      "name": "背部、后背与脊柱",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D18",
+      "name": "胸前、胸口与胸廓",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D19",
+      "name": "腰部与腹部",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D20",
+      "name": "臀、髋与胯部重心",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D21",
+      "name": "手臂、上臂与双臂",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D22",
+      "name": "上臂",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D23",
+      "name": "肘部与肘的支点",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D24",
+      "name": "前臂",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D25",
+      "name": "手腕与腕部动作",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D26",
+      "name": "手部、手势、支撑与接触",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D27",
+      "name": "持握、提举与手中操作",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D28",
+      "name": "手掌、掌心与手背",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D29",
+      "name": "手指、指势与手指动作",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D30",
+      "name": "拇指",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D31",
+      "name": "食指",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D32",
+      "name": "指尖与末端触点",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D33",
+      "name": "腿部、屈伸与交叠",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D34",
+      "name": "大腿、腿面与膝上承物",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D35",
+      "name": "膝部与膝弯",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D36",
+      "name": "脚踝",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D37",
+      "name": "足部、落脚与脚的位置",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D38",
+      "name": "脚跟与抬踵",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D39",
+      "name": "脚尖、脚趾与踮脚",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "D40",
+      "name": "脚底、鞋底与脚掌朝向",
+      "group": "D",
+      "origin": "core"
+    },
+    {
+      "id": "E01",
+      "name": "视线方向、注视对象与回望",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E02",
+      "name": "眼睛、眼睑、睁闭与眨眼",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E03",
+      "name": "眉形与皱眉",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E04",
+      "name": "嘴唇、嘴型与口腔",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E05",
+      "name": "牙齿、尖牙与咬合",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E06",
+      "name": "舌头与舔舐",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E07",
+      "name": "微笑、笑容与笑声",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E08",
+      "name": "脸红、泪水与汗液",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "E09",
+      "name": "情绪、表情与精神状态",
+      "group": "E",
+      "origin": "core"
+    },
+    {
+      "id": "K01",
+      "name": "日光、天光与月光",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K02",
+      "name": "人工光源、灯火与发光体",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K03",
+      "name": "方向、逆光、侧光与布光位置",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K04",
+      "name": "受光部位、照亮范围与明暗落点",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K05",
+      "name": "强弱、软硬、曝光与明度",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K06",
+      "name": "轮廓光、边缘光与描边",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K07",
+      "name": "光束、穿透光与体积光",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K08",
+      "name": "阴影、投影、光斑与明暗交界",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K09",
+      "name": "表面高光、反射、倒影、折射与波光",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K10",
+      "name": "光晕、眩光、辉光与发光颗粒",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K11",
+      "name": "明暗对比、戏剧光与整体布光",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "K12",
+      "name": "色温、光色与冷暖光",
+      "group": "K",
+      "origin": "core"
+    },
+    {
+      "id": "B01",
+      "name": "景别与取景范围",
+      "group": "B",
+      "origin": "core"
+    },
+    {
+      "id": "B02",
+      "name": "正侧背方向、视点与主观镜头",
+      "group": "B",
+      "origin": "core"
+    },
+    {
+      "id": "B03",
+      "name": "俯仰、机位高度与倾斜",
+      "group": "B",
+      "origin": "core"
+    },
+    {
+      "id": "B04",
+      "name": "透视、焦距与镜头畸变",
+      "group": "B",
+      "origin": "core"
+    },
+    {
+      "id": "B05",
+      "name": "焦点、景深、虚化与动感模糊",
+      "group": "B",
+      "origin": "core"
+    },
+    {
+      "id": "C01",
+      "name": "画幅、版式、构图形式",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "C02",
+      "name": "位置、朝向与占比",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "C03",
+      "name": "前中后景、纵深与距离",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "C04",
+      "name": "框景、裁切、遮挡、可见范围与引导",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "C05",
+      "name": "背景底色、简化与留白",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "C06",
+      "name": "形变、拼接、画中画与超现实关系",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "C07",
+      "name": "承接邻词的局部限定语",
+      "group": "C",
+      "origin": "core"
+    },
+    {
+      "id": "A01",
+      "name": "人数、单人标记与主体数量",
+      "group": "A",
+      "origin": "core"
+    },
+    {
+      "id": "A02",
+      "name": "角色、作品与造型版本",
+      "group": "A",
+      "origin": "core"
+    },
+    {
+      "id": "A03",
+      "name": "人物指代、群像与身份",
+      "group": "A",
+      "origin": "core"
+    },
+    {
+      "id": "F01",
+      "name": "人物接触、并列与关系",
+      "group": "F",
+      "origin": "core"
+    },
+    {
+      "id": "F02",
+      "name": "乐器、歌唱与表演动作",
+      "group": "F",
+      "origin": "core"
+    },
+    {
+      "id": "F03",
+      "name": "生活动作、任务与行为",
+      "group": "F",
+      "origin": "core"
+    },
+    {
+      "id": "F04",
+      "name": "风力、飘动、位移与运动轨迹",
+      "group": "F",
+      "origin": "core"
+    },
+    {
+      "id": "G01",
+      "name": "头发、发型、发色与发丝",
+      "group": "G",
+      "origin": "core"
+    },
+    {
+      "id": "G02",
+      "name": "五官外形、瞳色、肤质与身体特征",
+      "group": "G",
+      "origin": "core"
+    },
+    {
+      "id": "G03",
+      "name": "光环、兽耳、翅膀与非人特征",
+      "group": "G",
+      "origin": "core"
+    },
+    {
+      "id": "G04",
+      "name": "服装、衣领、袖口与衣料",
+      "group": "G",
+      "origin": "core"
+    },
+    {
+      "id": "G05",
+      "name": "腿装、袜、鞋与赤足",
+      "group": "G",
+      "origin": "core"
+    },
+    {
+      "id": "G06",
+      "name": "首饰、发饰、眼镜与随身配件",
+      "group": "G",
+      "origin": "core"
+    },
+    {
+      "id": "H01",
+      "name": "室内外、房间与场所",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H02",
+      "name": "街道、建筑、设施与地面",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H03",
+      "name": "自然地貌、山野与地平线",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H04",
+      "name": "水域、波纹、冰雪与水下",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H05",
+      "name": "天空、云层、星月与天体",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H06",
+      "name": "时段、季节与天气",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H07",
+      "name": "草木、树林与枝叶",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H08",
+      "name": "花、花瓣与花束",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H09",
+      "name": "动物、昆虫与幻想生物",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "H10",
+      "name": "烟雾、气泡、碎屑与环境粒子",
+      "group": "H",
+      "origin": "core"
+    },
+    {
+      "id": "J01",
+      "name": "日用物、纸张、摆件与器材",
+      "group": "J",
+      "origin": "core"
+    },
+    {
+      "id": "J02",
+      "name": "家具、门窗、布景与室内陈设",
+      "group": "J",
+      "origin": "core"
+    },
+    {
+      "id": "J03",
+      "name": "饮食、饮品与容器",
+      "group": "J",
+      "origin": "core"
+    },
+    {
+      "id": "J04",
+      "name": "乐器、唱片与乐队设备",
+      "group": "J",
+      "origin": "core"
+    },
+    {
+      "id": "J05",
+      "name": "兵器、装备与战斗道具",
+      "group": "J",
+      "origin": "core"
+    },
+    {
+      "id": "J06",
+      "name": "交通工具、机械与电子设备",
+      "group": "J",
+      "origin": "core"
+    },
+    {
+      "id": "L01",
+      "name": "色相、配色、饱和度与色彩对比",
+      "group": "L",
+      "origin": "core"
+    },
+    {
+      "id": "L02",
+      "name": "氛围、叙事感受与主题",
+      "group": "L",
+      "origin": "core"
+    },
+    {
+      "id": "M01",
+      "name": "绘画、摄影、流派、体裁与画面风格",
+      "group": "M",
+      "origin": "core"
+    },
+    {
+      "id": "M02",
+      "name": "画师与画风参考",
+      "group": "M",
+      "origin": "core"
+    },
+    {
+      "id": "M03",
+      "name": "媒介、成像形式与混合技法",
+      "group": "M",
+      "origin": "core"
+    },
+    {
+      "id": "M04",
+      "name": "线条、笔触、颗粒、画面纹理与后期",
+      "group": "M",
+      "origin": "core"
+    },
+    {
+      "id": "M05",
+      "name": "物体材质、透明度与表面状态",
+      "group": "M",
+      "origin": "core"
+    },
+    {
+      "id": "N01",
+      "name": "文字原样、标题与载体",
+      "group": "N",
+      "origin": "core"
+    },
+    {
+      "id": "N02",
+      "name": "字体、排版、字号与字色",
+      "group": "N",
+      "origin": "core"
+    },
+    {
+      "id": "N03",
+      "name": "标识、徽章与图形标记",
+      "group": "N",
+      "origin": "core"
+    },
+    {
+      "id": "Q01",
+      "name": "质量、审美、精细度与复杂度",
+      "group": "Q",
+      "origin": "core"
+    },
+    {
+      "id": "Q02",
+      "name": "禁字与文字控制",
+      "group": "Q",
+      "origin": "core"
+    },
+    {
+      "id": "Q03",
+      "name": "评级、版本与分辨率",
+      "group": "Q",
+      "origin": "core"
+    },
+    {
+      "id": "Q04",
+      "name": "写在正向或角色栏里的负权重",
+      "group": "Q",
+      "origin": "core"
+    },
+    {
+      "id": "Q05",
+      "name": "排除项与限制",
+      "group": "Q",
+      "origin": "core"
+    },
+    {
+      "id": "R01",
+      "name": "清晰度、缩放与低分辨率",
+      "group": "R",
+      "origin": "core"
+    },
+    {
+      "id": "R02",
+      "name": "压缩、颗粒、印刷与成像瑕疵",
+      "group": "R",
+      "origin": "core"
+    },
+    {
+      "id": "R03",
+      "name": "品质、作画错误与美感",
+      "group": "R",
+      "origin": "core"
+    },
+    {
+      "id": "R04",
+      "name": "多视图、留白与空页",
+      "group": "R",
+      "origin": "core"
+    },
+    {
+      "id": "R05",
+      "name": "标识、水印与内容控制",
+      "group": "R",
+      "origin": "core"
+    },
+    {
+      "id": "X-b251dca02",
+      "name": "光学 · 散景与虚化",
+      "group": "X",
+      "origin": "core"
+    },
+    {
+      "id": "X-741666503",
+      "name": "粒子 · 空气与飘浮物",
+      "group": "X",
+      "origin": "core"
+    },
+    {
+      "id": "X-6f8fed318",
+      "name": "光学 · 眩光与耀斑",
+      "group": "X",
+      "origin": "core"
+    },
+    {
+      "id": "X-0c595a491",
+      "name": "粒子 · 光点与火星",
+      "group": "X",
+      "origin": "core"
+    },
+    {
+      "id": "X-bc2c4fa4e",
+      "name": "光学 · 泛光与光晕",
+      "group": "X",
+      "origin": "core"
+    },
+    {
+      "id": "X-6a4df434f",
+      "name": "成像 · 颗粒与后期",
+      "group": "X",
+      "origin": "core"
+    },
+    {
+      "id": "B-845239696",
+      "name": "镜头 · 视场与焦段",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-d3de2b3f3",
+      "name": "镜头 · 微距与近摄",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-e7355decd",
+      "name": "镜头 · 特殊光学",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-048853b79",
+      "name": "焦距 · 超广至广角",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-aaca34bf5",
+      "name": "焦距 · 标准至超长焦",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-4dec07338",
+      "name": "投影 · 直线与曲面",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-e9f72eb01",
+      "name": "透视 · 空间与形变",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-de844977e",
+      "name": "景别 · 人像取景",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-56e978056",
+      "name": "景别 · 人物与环境",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-7db6433fe",
+      "name": "裁切 · 保留与出框",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-be19ac948",
+      "name": "特写 · 身体与物件",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-6625e12f5",
+      "name": "人像 · 拍摄方式",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-b7a816674",
+      "name": "人物关系 · 双人与群像",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-62771dcb4",
+      "name": "机位 · 正侧背方向",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-e3b751348",
+      "name": "机位 · 俯仰方向",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-fe73eec58",
+      "name": "机位 · 相机高度",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-70fd06162",
+      "name": "机位 · 画面旋转",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-ddcc1926f",
+      "name": "主观镜头 · 视点线索",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-64fdd43aa",
+      "name": "主观镜头 · 内外与遮挡",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-7f51524ae",
+      "name": "特殊视角 · 光学与监视",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-99b8237b5",
+      "name": "特殊视角 · 水面与反射",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-b8bd47eb8",
+      "name": "片幅 · 感光面与摄影规格",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-354c4d5b0",
+      "name": "画框 · 比例与遮幅",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-b4dc71e94",
+      "name": "景深 · 清晰范围",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-315a0ee8a",
+      "name": "焦平面 · 特殊对焦",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-3798c714b",
+      "name": "对焦 · 人物与前后景",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-2a138c989",
+      "name": "光圈 · 虚实参考",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-594f64ef9",
+      "name": "运镜 · 固定与跟随",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-aaaec23ce",
+      "name": "快门 · 运动表现",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "B-b4646f76d",
+      "name": "曝光 · 时间与叠影",
+      "group": "B",
+      "origin": "ext"
+    },
+    {
+      "id": "L-341f17ce9",
+      "name": "画面主色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-67a82db07",
+      "name": "单色与限色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-8c1f7e4d1",
+      "name": "配色关系",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-cd961f20c",
+      "name": "饱和与鲜淡",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-9cff6d4cf",
+      "name": "明度与层次",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-f1eb86e83",
+      "name": "冷暖分配",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-77d005273",
+      "name": "色彩反差",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-1cafd6da7",
+      "name": "主辅色与落点",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-b6fdfd135",
+      "name": "点缀色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-3d1880a1e",
+      "name": "背景用色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-0bece847c",
+      "name": "背景色块",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-274e781d3",
+      "name": "渐变与过渡",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-266a51657",
+      "name": "色块与叠色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-d37364ecd",
+      "name": "整体调色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-a8da9e470",
+      "name": "清浅与柔灰配色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-f8ce84f2e",
+      "name": "浓色与深色配色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-91982c392",
+      "name": "大地与暖色配色",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-3bf0277f7",
+      "name": "安静与日常",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-5ec13d410",
+      "name": "怀念与失落",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-9e89701e4",
+      "name": "轻快与热烈",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-aef7dd5de",
+      "name": "梦境与奇幻",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-d487de992",
+      "name": "悬念与压迫",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-d700fd477",
+      "name": "晨昏色调",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "L-b2982609e",
+      "name": "四季天气气氛",
+      "group": "L",
+      "origin": "ext"
+    },
+    {
+      "id": "H-c04fdc249",
+      "name": "一天中的时段",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-df1e0e61f",
+      "name": "季节与物候",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-fc51ad0a6",
+      "name": "晴阴与云层",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-86db307f3",
+      "name": "风雨与雷暴",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-99f147835",
+      "name": "雨后与空气",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-2ee8bdedd",
+      "name": "冰雪与低温",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-8f935e8b2",
+      "name": "天空颜色",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "H-0a554cee2",
+      "name": "日月与天象",
+      "group": "H",
+      "origin": "ext"
+    },
+    {
+      "id": "C-8b15a464f",
+      "name": "基本构图",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-9f2bfbc57",
+      "name": "对称与重心",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-659f6bf77",
+      "name": "几何骨架",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-fe7fd5933",
+      "name": "曲线与折线",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-4101d51a7",
+      "name": "分区与画幅",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-854f42685",
+      "name": "主体横向位置",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-66b2ddac8",
+      "name": "主体纵向位置",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-becabf3a9",
+      "name": "画角与关键部位",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-7f0e6a77d",
+      "name": "主体占比",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-6b3e5fbec",
+      "name": "身体朝向",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-2f9ebcece",
+      "name": "视线去向",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-0c8f20f06",
+      "name": "视觉中心与呼应",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-77102e133",
+      "name": "局部与物件焦点",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-554e45a63",
+      "name": "动线与引导",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-1af2744fd",
+      "name": "透视与消失点",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-dccd016d2",
+      "name": "地平线与空间高度",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-08a23d400",
+      "name": "前中后景",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-e2c83b32d",
+      "name": "远近与纵深线索",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-e3ff8d25a",
+      "name": "尺度与参照",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-0ebe04a9f",
+      "name": "框景与开口",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-cbd773061",
+      "name": "实景围边",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-b43f9500c",
+      "name": "遮挡与露出",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-5a9fb1ab9",
+      "name": "裁边与可见范围",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-8e13962b0",
+      "name": "轮廓与边缘余量",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-70bfa183c",
+      "name": "留白与疏密",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-c3032382e",
+      "name": "简化背景与底色",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-78e3cb2dd",
+      "name": "内外与边界",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-138ba170e",
+      "name": "镜面与倒影",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-b0d3fe8fe",
+      "name": "双人相对位置",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-26a041367",
+      "name": "双人前后与间距",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-44646ce59",
+      "name": "群像队形",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-c6cef5d59",
+      "name": "叙事与场面调度",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-c4640232e",
+      "name": "画外叙事与线索",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-1dbda1ed8",
+      "name": "拼接与超现实空间",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-6f32ab527",
+      "name": "基本平面图形",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-41e542df7",
+      "name": "图案与平面层次",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-2519760ff",
+      "name": "场景参照与落脚点",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "C-f396c93dd",
+      "name": "静物与物件排列",
+      "group": "C",
+      "origin": "ext"
+    },
+    {
+      "id": "N-1e7433849",
+      "name": "海报与宣传品",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-1b2c5a3b9",
+      "name": "封面与出版物",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-9f5ecdfd4",
+      "name": "图鉴与说明页",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-822d450bc",
+      "name": "画面拼接与时间",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-dd6eb0a47",
+      "name": "插图与叠层",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-785bf0e7d",
+      "name": "漫画分格",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-580a79b5e",
+      "name": "外框与边线",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-34810e955",
+      "name": "图文区域与对齐",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-3bd00733b",
+      "name": "标题位置与层级",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-2ffc082b3",
+      "name": "文字与主体避让",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-d73b1c51b",
+      "name": "字形与笔性",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-18aa345b3",
+      "name": "字距与字效",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-c9325432f",
+      "name": "语种与文字内容",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-327322c58",
+      "name": "对白与图注",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-8799f0257",
+      "name": "文字载体",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-27de661a4",
+      "name": "数字与读序",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-8d304f1d2",
+      "name": "徽记与标识",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "N-dd3b734b9",
+      "name": "屏幕与界面版式",
+      "group": "N",
+      "origin": "ext"
+    },
+    {
+      "id": "X-60298ccc6",
+      "name": "色差与彩边",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-3d4195cb8",
+      "name": "棱镜与色散",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-b397e3bd8",
+      "name": "泛光与辉光",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-9227ebb6d",
+      "name": "胶片晕光与漏光",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-2a541ded1",
+      "name": "眩光与镜头光斑",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-b487d6b90",
+      "name": "衍射星芒与闪点",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-e127c5acb",
+      "name": "焦外光斑与散景",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-b2c5fe365",
+      "name": "镜面反射与虚像",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-fc86b6d34",
+      "name": "水面倒影与波光",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-b9f168b76",
+      "name": "折射与焦散",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-c82f282ee",
+      "name": "空气折光与天象光环",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-bc3d6af42",
+      "name": "运动模糊与拖影",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-60f3e8c20",
+      "name": "残像与多重曝光",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-11d9fd9e2",
+      "name": "光轨与长曝光",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-27fa204ea",
+      "name": "暗角与镜面污渍",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-2de8b7ebe",
+      "name": "胶片颗粒与影调损失",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-da1d4427c",
+      "name": "坏片与胶卷损伤",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-a932d2e3c",
+      "name": "传感器噪点与压缩伪影",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-fd6e4a30c",
+      "name": "数字故障与像素错位",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-f967ea96b",
+      "name": "模拟电视与磁带干扰",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-80c8934d6",
+      "name": "辉点与发光粒子",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-7b1ce15f5",
+      "name": "浮尘与空气介质",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-2a49923ce",
+      "name": "烟气与蒸汽",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-cada87c10",
+      "name": "火星与燃烧余烬",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-23481f44b",
+      "name": "雪花与冰粒",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-e9c7dd0bf",
+      "name": "雨滴与水痕",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-0e5696818",
+      "name": "水花与涟漪",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-0796f5d9a",
+      "name": "气泡与水下悬浮物",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-1c7b61599",
+      "name": "花瓣与飞花轨迹",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-2fea72c9e",
+      "name": "落叶与轻质飘浮物",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-80667e79e",
+      "name": "碎片与冲击波",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-d154ee0ff",
+      "name": "墨滴与颜料飞溅",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "X-d136f4963",
+      "name": "电弧与能量特效",
+      "group": "X",
+      "origin": "ext"
+    },
+    {
+      "id": "K-b322d0fe1",
+      "name": "明暗组织",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-a10bbb066",
+      "name": "光质与反差",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-e443298c0",
+      "name": "光强与曝光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-500f83cc9",
+      "name": "主光方位",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-29a18cade",
+      "name": "环境光与补光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-d68667b3f",
+      "name": "光源组合",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-3e5ac7c58",
+      "name": "人像经典布光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-5c6cbfdae",
+      "name": "影棚灯具与闪光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-148896245",
+      "name": "昼夜时刻",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-07c555c33",
+      "name": "日光与天光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-81c32f234",
+      "name": "月光与夜空",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-daa35a0c1",
+      "name": "天气对光的影响",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-24778ce91",
+      "name": "窗光与门缝光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-c3cab7a2f",
+      "name": "室内灯具",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-5d7936c7b",
+      "name": "烛火与提灯",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-cfbb6ce48",
+      "name": "火焰照明",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-f4e448f25",
+      "name": "城市灯光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-ec9292554",
+      "name": "车灯与信号",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-9327e134d",
+      "name": "舞台与表演",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-be5ce8b25",
+      "name": "屏幕与手持光源",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-c6ee95bc4",
+      "name": "自发光物体",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-303390fe3",
+      "name": "光源颜色与色温",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-a240a5676",
+      "name": "混光与分区",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-520d560f8",
+      "name": "轮廓光与边缘光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-e22f10fab",
+      "name": "剪影与明暗分离",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-7a87471e5",
+      "name": "脸部局部受光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-21a355a96",
+      "name": "手部与衣着受光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-20b0af290",
+      "name": "光束与体积光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-eccbbb63c",
+      "name": "投影形状与边缘",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-00c459275",
+      "name": "遮影与光斑",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-7349863af",
+      "name": "林间斑驳光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-452c806ae",
+      "name": "明暗交界与暗部",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-483f66d3a",
+      "name": "高光形状与材质",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-e034677fd",
+      "name": "镜中与玻璃倒影",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-ea25ebea0",
+      "name": "水面与湿地反射",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-2fd7064d7",
+      "name": "透光与折射",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-6a00f2bdd",
+      "name": "特殊布光",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-e4c9c0d92",
+      "name": "光源道具与持法",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-0f22ac8dd",
+      "name": "影子叙事",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "K-ad74761be",
+      "name": "反光与夜光材料",
+      "group": "K",
+      "origin": "ext"
+    },
+    {
+      "id": "M-c6cbc0db0",
+      "name": "二次元插画",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-ac43efe24",
+      "name": "游戏与设计稿",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-8148bd84a",
+      "name": "插画语言",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-af648eab6",
+      "name": "摄影与电影质感",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-5fbf6da9d",
+      "name": "年代与怀旧风",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-7f795c693",
+      "name": "艺术流派",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-9a0403037",
+      "name": "古典绘画与壁画",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-d681fe01a",
+      "name": "幻想与题材画风",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-71bd219a0",
+      "name": "传统干性画材",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-1e20dfca4",
+      "name": "墨与水性画材",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-54e8cb3e6",
+      "name": "油彩与综合材料",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-42d110db6",
+      "name": "纸艺与拼贴",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-4a8c9f031",
+      "name": "数码绘制与点阵",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-cdedd720a",
+      "name": "三维与模型",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-d9776e4f0",
+      "name": "造型与上色",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-60f63c405",
+      "name": "线稿与描边",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-150c12510",
+      "name": "草稿与笔触",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-5ccdeba74",
+      "name": "排线与漫画网点",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-94cf11348",
+      "name": "印刷与版画",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-f828b633a",
+      "name": "纸张与画布",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-4fcb79d5f",
+      "name": "表面粗糙度与透光",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-b72ab6520",
+      "name": "金属与镀层",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-b8970cacb",
+      "name": "玻璃与透明板",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-adc9b1d58",
+      "name": "晶体与宝石",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-0891d9e43",
+      "name": "木材、竹与编织",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-04735caa5",
+      "name": "石材与地面",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-81075fa0b",
+      "name": "砖瓦与陶瓷",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-1a46a6b51",
+      "name": "树脂、塑料与软质材料",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-caf078ba5",
+      "name": "水分与表面老化",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-cc656d121",
+      "name": "织物与经纬",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-c42c96edb",
+      "name": "丝绒与薄纱",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-b21d98201",
+      "name": "皮革与毛皮",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-f871de245",
+      "name": "衣褶与垂坠",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-9806a06dc",
+      "name": "织物饰边与图案",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "M-81212c944",
+      "name": "皮肤、发丝与自然肌理",
+      "group": "M",
+      "origin": "ext"
+    },
+    {
+      "id": "S-9dda58022",
+      "name": "投影 · 平行与直线",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-c7d08f6d5",
+      "name": "投影 · 广角与畸变",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-f4c259475",
+      "name": "投影 · 鱼眼与柱面",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-96cc1f224",
+      "name": "投影 · 全景与实验",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-a460e7833",
+      "name": "镜头 · 透视快捷",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-35cd9cc23",
+      "name": "镜头 · 高级构图",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-780c899a7",
+      "name": "镜头 · 仰俯与环绕",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-f825e471c",
+      "name": "空间 · 场景与物体",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-62b409b8f",
+      "name": "空间 · 画布与平面",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-769e8e6cf",
+      "name": "构图 · 排版与辅助",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-5c2d4d4e7",
+      "name": "构图 · 取景框",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-1f7ef4cc9",
+      "name": "画幅 · 控制台尺寸",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-18687ed89",
+      "name": "输出 · 图片通道",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-2ef0c3228",
+      "name": "线色 · 画布与画笔",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-2b42be5f7",
+      "name": "线色 · 透视辅助",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-befde5142",
+      "name": "光源 · 时钟方位",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-0c1a73228",
+      "name": "光源 · 高度与强度",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-03d41ed0b",
+      "name": "光源 · 形状与质地",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-b8b9c7e04",
+      "name": "光源 · 色温",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-3b18eca8d",
+      "name": "作者灵感 · 镜头与自然光",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-7bc63f859",
+      "name": "作者灵感 · 图形与版式",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-894120c5e",
+      "name": "作者灵感 · 空间与概念",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-b25d4db19",
+      "name": "作者问卷 · 空间与镜头",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-4e0cc0684",
+      "name": "作者问卷 · 光色与人物",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-6d4b5e65b",
+      "name": "作者问卷 · 介质与版面",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-d5b2cf016",
+      "name": "作者脚本 · 叙事与取景",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-67792bf6b",
+      "name": "作者脚本 · 人物与版面",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-57ba4d0e5",
+      "name": "作者脚本 · 物理媒介",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-7b0b48dce",
+      "name": "作者脚本 · 配色",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-f32b37e19",
+      "name": "作者脚本 · 版式骨架",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-67ca3bfbd",
+      "name": "作者脚本 · 透视配方",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-d1a6ae1dc",
+      "name": "作者脚本 · 时段与气氛",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-f3c6fae1f",
+      "name": "作者脚本 · 三层空间",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-8a12402e0",
+      "name": "作者脚本 · 前景与细节",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-717ce565c",
+      "name": "作者脚本 · 三层光影",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-7dc8e1299",
+      "name": "作者手册 · 介质与触感",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-d1d890d1e",
+      "name": "作者手册 · 电影光影",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-f3648e22a",
+      "name": "作者手册 · 主光与明暗关系",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-1b9e175fb",
+      "name": "作者手册 · 表面光效",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-4258981ea",
+      "name": "作者手册 · 测光与明暗边界",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-ca84935a8",
+      "name": "作者手册 · 纸面与大字",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-af7a0a98a",
+      "name": "作者手册 · 海报布局",
+      "group": "S",
+      "origin": "moss"
+    },
+    {
+      "id": "S-30ccc02fc",
+      "name": "作者手册 · 分档画幅",
+      "group": "S",
+      "origin": "moss"
+    }
+  ]
+}

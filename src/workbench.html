@@ -1,0 +1,88 @@
+<dialog id="book" aria-labelledby="bookTitle">
+ <div class="bookHead">
+  <div><b id="bookTitle"><i data-i="Bookmark"></i> 创作词库</b><small id="bookTotal"></small></div>
+  <label class="lookupBar"><i data-i="ScanEye"></i><input id="bookQ" type="search" maxlength="160" spellcheck="false" placeholder="搜索词语、编号、配方或 MOSS" aria-label="全库搜索"><button id="eraseSearch" title="清除搜索" aria-label="清除搜索"><i data-i="X"></i></button></label>
+  <div class="cluster">
+   <button id="bookArt" title="浏览可直接添加的示例组合"><i data-i="Grid3x3"></i><span>示例配方</span></button>
+   <button id="bookStars" title="我的收藏"><i data-i="Star"></i><span>收藏</span></button>
+   <button id="bookClose" aria-label="关闭词库" title="关闭词库  Esc"><i data-i="X"></i></button>
+  </div>
+ </div>
+ <div class="bookMain">
+  <nav id="chapters" class="scroll" aria-label="提示词大类"></nav>
+  <section class="subcol">
+   <div class="segments" id="treeView"><button data-tree="sub">小类</button><button data-tree="method" title="按手法出现次数查看">手法</button></div>
+   <div id="branchList" class="scroll"></div>
+  </section>
+  <section class="findPane">
+   <div class="topicSummary">
+    <div class="topicTitle"><h2 id="topic"></h2><span class="space"></span><button id="openRanks" title="按匿名汇总分数和覆盖图数看写法"><i data-i="SlidersHorizontal"></i>写法排行</button><button id="mossFromBook" title="打开 Frustum 空间台"><i data-i="Box"></i>打开空间台</button></div>
+    <p id="topicDesc"></p>
+   </div>
+   <div id="pickFilter" class="cluster">
+    <select id="sourceFilter" aria-label="资料来源"><option value="all">全部来源</option><option value="vocab">通用词库</option><option value="moss">MOSS</option></select>
+    <select id="wordFilter" aria-label="用词类型"><option value="all">所有写法</option><option value="tag">库内标签</option><option value="original">资料原文</option><option value="phrase">描述短语</option><option value="written">补写词句</option></select>
+    <select id="sortFilter" aria-label="排序方式"><option value="score">按分数</option><option value="images">按图数</option><option value="tag">标签优先</option><option value="source">资料顺序</option></select>
+    <button id="includeCross" title="也显示主类在别处的兼项。同一条只显示一次。">含兼类</button>
+    <div class="space"></div>
+    <button id="clearFilter" title="重置筛选，不影响已选内容">重置筛选</button>
+   </div>
+   <div class="selActions">
+    <span id="hitCount"></span><div class="space"></div>
+    <button id="clearMatches">清空当前结果</button>
+    <button id="addMatches" class="accent"><i data-i="Plus"></i>全部添加</button>
+   </div>
+   <div id="results" class="scroll"></div>
+   <div class="resultNav">
+    <span id="proofLegend"><b class="kindTag">标签</b> 已核词 <b class="kindOrig">原文</b> 资料用语 <b class="kindPhrase">短语</b> <b class="kindNew">补写</b> 自拟表达</span>
+    <div class="space"></div>
+    <button id="prevPage" title="上一页" aria-label="上一页"><i data-i="ChevronRight"></i></button>
+    <span id="pageN"></span>
+    <button id="nextPage" title="下一页" aria-label="下一页"><i data-i="ChevronRight"></i></button>
+   </div>
+  </section>
+  <section class="basket">
+   <div class="basketHead"><h2>已选 <small id="selN">0</small></h2><div class="space"></div>
+    <button id="bookUndo" aria-label="撤销" title="撤销  Ctrl + Z"><i data-i="Undo2"></i></button>
+    <button id="bookRedo" aria-label="重做" title="重做  Ctrl + Y"><i data-i="Redo2"></i></button>
+    <button id="clearAll" title="清空所有已选词，不重置机位与姿势"><i data-i="Trash2"></i>清空</button>
+   </div>
+   <div class="basketMeta">
+    <label>加入到<select id="destination" title="仅影响本次之后添加的词"><option value="auto">自动分栏</option><option value="camera">视角</option><option value="base">通用</option><option value="a">人物 A</option><option value="b">人物 B</option><option value="uc">反向</option></select></label>
+    <label>用词<select id="wordPolicy" title="默认优先词库，无对应标签再取原文或补写"><option value="prefer">标签优先</option><option value="source">原文优先</option><option value="only">只用标签</option></select></label>
+   </div>
+   <div id="basketTabs" class="segments"><button data-bag="all">全部</button><button data-bag="camera">视角</button><button data-bag="base">通用</button><button data-bag="a">A</button><button data-bag="b">B</button><button data-bag="uc">反向</button></div>
+   <div id="bagList" class="scroll"></div>
+   <div id="basketNotes" class="scroll" hidden></div>
+   <div class="basketActions">
+    <div class="fxMini" id="fxMini">
+     <canvas id="fxStamp"></canvas><div><button id="fxInside" title="开关近似效果预览"><i data-i="Eye"></i><span>效果预览</span></button><p id="fxHint"></p><input id="fxPower" type="range" min=".1" max="2" step=".05" value="1" aria-label="效果预览强度"></div>
+    </div>
+    <div class="compactRow"><button id="saveMix" title="将当前选择收藏为一套，下次可直接组合"><i data-i="BookmarkPlus"></i>存为组合</button><button id="viewMix" title="管理我的词组"><i data-i="Bookmark"></i>我的组合</button></div>
+    <div class="compactRow"><button id="copyBag" class="mutedBtn"><i data-i="Copy"></i><span>复制已选</span></button><button class="primary" id="bookDone">返回取景台</button></div>
+   </div>
+  </section>
+ </div>
+ <div id="cardPanel" hidden><section id="cardContent" class="scroll"></section></div>
+ <div id="bookMsg" role="status"></div>
+</dialog>
+<div id="mossSpace" hidden>
+ <div class="mossTop">
+  <button id="mossClose"><i data-i="ChevronRight"></i>返回取景台</button>
+  <div class="divide"></div><strong>陆玹玙 · 空间台</strong>
+  <button id="mossShelf"><i data-i="Bookmark"></i>预设库</button>
+  <button id="mossUndo" title="撤销从预设库应用的操作" aria-label="撤销库预设"><i data-i="Undo2"></i></button>
+  <button id="mossRedo" title="重做从预设库应用的操作" aria-label="重做库预设"><i data-i="Redo2"></i></button>
+  <span class="space"></span>
+  <button id="mossReceive" title="把取景台的机位方向、焦距和距离传到这里"><i data-i="ArrowLeftRight"></i>读入机位</button>
+  <button id="mossApply" class="mutedBtn" title="选择将镜头、人物或空间提示词带回取景台">带回取景台</button>
+  <button id="mossCopy" class="primary"><i data-i="Copy"></i>复制 NAI 词</button>
+ </div>
+ <div id="mossFrame"><div class="spaceLoading">正在载入本地空间台…</div></div>
+ <div id="mossBottom"><div><b>NAI</b><span id="mossAt"></span><span class="space"></span>
+  <button id="mossProof" title="逐条查看标签、原文和补写" disabled><i data-i="Info"></i>用词来源</button>
+  <label><input id="mossLight" type="checkbox" checked>光影</label><label><input id="mossRoom" type="checkbox" checked>空间</label>
+  <select id="mossOpt" aria-label="空间台出词模式"><option value="smart">智能混合</option><option value="tags">纯标签</option><option value="precise">含参数</option></select></div>
+  <pre id="mossWords" class="scroll" tabindex="0"></pre>
+ </div>
+</div>

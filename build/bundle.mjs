@@ -1,0 +1,33 @@
+import {build} from 'esbuild';
+import {embeddedFrustum,mossNotices} from './frustum.mjs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {loadCatalog} from './catalog.mjs';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('../',import.meta.url)));
+const lucide=JSON.parse(readFileSync('vendor/lucide-shapes.json','utf8'));
+const read=p=>readFileSync(p,'utf8').replace(/^\uFEFF/,'').trim();
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const projectLicense=read('LICENSE');
+if(!projectLicense.includes('SPDX-License-Identifier: LicenseRef-MITNC-1.0'))throw Error('Missing project license');
+const notices=[read('NOTICE.txt'),mossNotices(),'Three.js\n'+read('node_modules/three/LICENSE'),'Lucide\n'+read('licenses/Lucide-LICENSE.txt')].join('\n\n\n');
+const page=read('src/index.html').replace('<!--WORKBENCH-->',()=>read('src/workbench.html'));
+const mark=read('src/mark.svg');
+const names=new Set([...page.matchAll(/data-i="(\w+)"/g)].map(m=>m[1]).concat(
+ 'Lock LockOpen Check X Plus Trash2 UserRound UserRoundPlus UsersRound Bookmark BookmarkPlus Star StarOff PersonStanding Camera Crosshair Scan ScanEye Focus ArrowLeftRight Minimize Maximize ChevronDown ChevronUp ChevronRight CheckCheck Copy CheckCircle2 RotateCcw RotateCw FileJson Download ImageDown Upload FolderOpen Save RefreshCcw SlidersHorizontal CircleHelp Grid3x3 Eye EyeOff Box Aperture Mouse Move3d Hand Orbit Lightbulb Info Keyboard CircleDot Move Target ArrowDownToLine'.split(' ')));
+const symbols=Object.fromEntries([...names].map(k=>{
+ const gl=lucide[k];if(!gl)throw Error('No icon '+k);
+ return [k,'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+gl.map(([kind,data])=>'<'+kind+' '+Object.entries(data).map(([a,b])=>a+'="'+b+'"').join(' ')+'/>').join('')+'</svg>'];
+}));
+const result=await build({entryPoints:['src/app.js'],bundle:true,write:false,minify:true,format:'iife',platform:'browser',target:'es2020',charset:'utf8',define:{__ICONS__:JSON.stringify(symbols)},legalComments:'inline'});
+const css=(await build({stdin:{contents:['src/style.css','src/workbench.css'].map(read).join('\n'),loader:'css'},minify:true,write:false,charset:'utf8'})).outputFiles[0].text;
+const safeJSON=v=>JSON.stringify(v).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');
+const catalog=loadCatalog();
+const payload={LIB:safeJSON(catalog),FRUSTUM:safeJSON(embeddedFrustum()),STYLE:css,SCRIPT:result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'),NOTICES:escape(notices),PROJECTLICENSE:escape(projectLicense),MARK:mark,ICON:Buffer.from(mark).toString('base64')};
+const html=page.replace(/<!--([A-Z]+)-->/g,(s,k)=>payload[k]??s);
+mkdirSync('dist',{recursive:true});
+writeFileSync('dist/LICENSE',readFileSync('LICENSE'));
+writeFileSync('dist/NAI取景台.html',html,'utf8');
+writeFileSync('dist/第三方许可.txt','\ufeff'+notices.replace(/\r?\n/g,'\r\n'),'utf8');
+writeFileSync('dist/使用说明.txt','\ufeff'+read('docs/USAGE.txt').replace(/\r?\n/g,'\r\n'),'utf8');
+console.log(catalog.rows.length+' entries · '+catalog.groups.length+' categories · '+catalog.recipes.length+' examples');
+console.log('NAI Viewfinder, offline · '+(Buffer.byteLength(html)/1024).toFixed(1)+' KiB');
